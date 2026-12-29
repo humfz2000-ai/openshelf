@@ -104,5 +104,6 @@
   "mirrors": [
     "https://gh-proxy.com/",
     "https://ghproxy.net/"
-  ]
+  ],
+  "ratings": "https://openshelf-ratings.pages.dev"
 }
