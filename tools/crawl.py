@@ -221,7 +221,7 @@ def forks(work: Path):
             meta.setdefault(f["nameWithOwner"], f)
     found_tv = json.loads((work / "discover.json").read_text())
     ports = variants = 0
-    for full in found_tv.get("forks", {}):
+    for full in [*found_tv.get("forks", {}), *OVERRIDES.get("extra", [])]:
         m = meta.get(full)
         if not m or not m["isFork"] or m.get("forkOf") or m["stargazerCount"] < 10:
             continue
@@ -239,8 +239,15 @@ TV_HINT = re.compile(r"(^|[-_.])(tv|androidtv|atv|leanback|firetv)([-_.]|$)", re
 ABI_TOKEN = re.compile(r"(^|[-_.])(arm64(?:[-_]?v8a?)?|armeabi(?:[-_]?v7a)?|arm32(?:[-_]?v7a?)?|x86[-_]64|aarch64|armv7a?|armv8a?|arm7|arm|amd64|x64|x86|i686|mips64|mips|universal|all|any)(?=[-_.]|$)", re.I)
 PHONE_HINT = re.compile(r"(^|[-_.])(mobile|phone|wear|auto)([-_.]|$)", re.I)
 
+BRANDS = {"google", "android", "disney", "netflix", "hbo", "hulu", "spotify", "apple", "microsoft", "youtube", "twitch"}
+
 def squats(package, full):
-    return package.startswith(("com.google.", "com.android.")) and full.split("/")[0].lower() not in ("google", "android")
+    parts = (package or "").split(".")
+    return len(parts) > 2 and parts[0] in ("com", "tv") and parts[1] in BRANDS and full.split("/")[0].lower() not in ("google", "android", parts[1])
+
+
+def usable(t, full):
+    return bool(t.get("leanback")) and not squats(t.get("package"), full)
 
 
 def abi_of(name):
@@ -526,8 +533,10 @@ def inspect(work: Path):
         if not tags:
             return (meta[full].get("latestRelease") or {}).get("publishedAt", "")[:10] >= CRAWLED_BEFORE
         wanted = {tag for tag, _ in cands[full]}
-        if any(t.get("leanback") and t.get("tag") in wanted for t in tried):
+        if any(usable(t, full) and t.get("tag") in wanted for t in tried):
             return False
+        if any(t.get("leanback") for t in tried) and not any(usable(t, full) for t in tried):
+            return len(tried) < sum(len(apks[:3]) for _, apks in cands[full])
         return not wanted <= tags
 
     todo = [r for r in cands if stale(r)]
@@ -557,7 +566,7 @@ def inspect(work: Path):
                 facts["asset"] = asset["name"]
                 facts["tag"] = tag
                 tried.append(facts)
-                if facts["leanback"]:
+                if usable(facts, full):
                     return full, tried
         return full, tried
 
@@ -703,13 +712,11 @@ def build(work: Path, out_path: Path):
     trend_before = {x["repo"]: x.get("trend", 0) for x in before} if same_day else {}
     by_pkg, by_parent = {}, {}
     for full, tried in inspected.items():
-        tv = next((t for t in tried if t.get("leanback")), None)
+        tv = next((t for t in tried if usable(t, full)), None)
         if not tv or not tv.get("package") or not isinstance(tv.get("versionCode"), int):
             continue
         m = meta.get(full)
         if not m or full in OVERRIDES.get("hide", []) or JUNK.search(full + " " + (m.get("description") or "")):
-            continue
-        if squats(tv["package"], full):
             continue
         if m.get("variant"):
             source = next((t for t in inspected.get(m["parent"]["nameWithOwner"], []) if t.get("leanback")), {})
@@ -785,11 +792,18 @@ def build(work: Path, out_path: Path):
             app["parentStars"] = parent["stargazerCount"]
             by_parent.setdefault(m["forkOf"], []).append(app)
             continue
-        prev = by_pkg.get(app["package"])
-        if prev is None or app["stars"] > prev["stars"]:
-            by_pkg[app["package"]] = app
+        by_pkg.setdefault(app["package"], []).append(app)
+    kept = []
+    for group in by_pkg.values():
+        group.sort(key=lambda x: -x["stars"])
+        top, certs = group[0], {group[0]["certSha256"]}
+        kept.append(top)
+        for x in group[1:]:
+            if x["certSha256"] and x["certSha256"] not in certs and x["stars"] >= max(500, top["stars"] // 4):
+                kept.append(x)
+                certs.add(x["certSha256"])
     apps, seen = [], {}
-    for x in sorted(by_pkg.values(), key=lambda x: -x["stars"]):
+    for x in sorted(kept, key=lambda x: -x["stars"]):
         key = re.sub(r"\W+", "", x["name"].lower())
         top = seen.get(key)
         if top is not None and x["stars"] < max(50, top // 20):
