@@ -32,6 +32,7 @@ If Open Shelf made your TV nicer to use, you can [buy me a coffee](https://buyme
 - My Apps shows what's installed, with updates for apps in the catalog and a count of waiting updates on the tab
 - On Android 12 and newer, updates to apps Open Shelf installed skip Android's confirmation screen, so Update all just runs
 - App pages show screenshots from the project's README, the latest release notes, older releases you can install, the permissions an app asks for, and a note when releases have stopped
+- After you open an app from Open Shelf and come back, it asks once whether the app worked. App pages show how many TVs each app works on
 - A parental PIN can guard every install, update and uninstall
 - Back up your apps as a list of codes and restore them on a new TV
 - A row on the TV home screen shows waiting updates and new apps, on launchers that show app rows
@@ -118,6 +119,10 @@ The app list is built from public GitHub data. A copy ships inside the APK, and 
 Apps with fewer than 10 stars stay out of browsing, but search still finds them by their exact name.
 
 The list is rebuilt every Monday.
+
+### What Open Shelf sends
+
+When you answer whether an app works, Open Shelf sends the app's GitHub name, your answer, your TV's brand, model and Android version, and a random ID created on your TV. The server keeps one answer per app for each ID. It also stores a salted hash of your IP address, which it uses only to cap how many answers one address can send in a day. The weekly catalog carries the totals, so Open Shelf doesn't contact the server to show them. Nothing is sent until the catalog names a ratings server. You can turn it off in Settings > Ask if apps work.
 
 ## Build
 
