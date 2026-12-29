@@ -172,6 +172,7 @@ fun OpenShelf() {
         if (Prefs.autoCheckSelf) SelfUpdate.check(ctx)
         CatalogUpdate.check(ctx)
         Fresh.check(ctx)
+        Ratings.retry()
     }
     if (Catalog.apps.isEmpty()) {
         Box(Modifier.fillMaxSize().background(C.Wall), contentAlignment = Alignment.Center) {
@@ -271,6 +272,11 @@ fun OpenShelf() {
         }
     }
 
+    Ratings.ask?.takeIf { !showNote }?.let { a ->
+        WorksDialog(a, Ratings.voted(a), onAnswer = { works -> Ratings.vote(a, works); Ratings.ask = null; handoff.pending = true },
+            onLater = { Ratings.ask = null; handoff.pending = true })
+    }
+
     val selfApp = SelfUpdate.app
     var selfDismissed by remember(selfApp?.version) { mutableStateOf(false) }
     if (!showNote && selfApp != null && !selfDismissed && SelfUpdate.shouldPrompt(ctx)) {
@@ -362,6 +368,32 @@ private fun SelfUpdateDialog(app: App, currentVersion: String, onUpdate: () -> U
                     icon = Icons.Download, requester = updateRequester)
             }
             LaunchedEffect(Unit) { runCatching { updateRequester.requestFocus() } }
+        }
+    }
+}
+
+@Composable
+private fun WorksDialog(app: App, current: Boolean?, onAnswer: (Boolean) -> Unit, onLater: () -> Unit) {
+    val yes = remember { FocusRequester() }
+    Dialog(onDismissRequest = onLater) {
+        Column(
+            Modifier.width(480.dp).shadow(16.dp, RoundedCornerShape(18.dp))
+                .background(C.Mat, RoundedCornerShape(18.dp)).padding(28.dp),
+        ) {
+            Image(painterResource(C.mark), null, Modifier.size(40.dp))
+            T(str(R.string.works_ask_title, app.name), 22.sp, Modifier.padding(top = 16.dp), weight = FontWeight.SemiBold, tight = true)
+            T(str(R.string.works_ask_body), 14.5.sp, Modifier.padding(top = 8.dp), color = C.Ink2)
+            Row(
+                Modifier.padding(top = 22.dp).fillMaxWidth(),
+                horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Pill(str(R.string.works_later), onLater)
+                Spacer(Modifier.width(10.dp))
+                Pill(str(R.string.works_no_action), { onAnswer(false) }, solid = current == false)
+                Spacer(Modifier.width(10.dp))
+                Pill(str(R.string.works_yes_action), { onAnswer(true) }, solid = current != false, requester = yes)
+            }
+            LaunchedEffect(Unit) { runCatching { yes.requestFocus() } }
         }
     }
 }
@@ -1023,6 +1055,7 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
             if (app.id.startsWith("direct-")) T(str(R.string.direct_warning), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
             else if (app.archived) T(str(R.string.archived_note), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
             else if (stale) T(str(R.string.stale_note, Fmt.monthYear(app.date)), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone)
+            app.works?.let { T(Ratings.summary(it), 11.5.sp, Modifier.padding(top = 4.dp), color = C.Stone, maxLines = 2) }
             val ks = installed?.let { keyOf(app, it) } ?: KeyStatus.MATCHES
             val acceptable = (installed?.takeIf { other == null && ks == KeyStatus.DIFFERS }?.certs?.firstOrNull()) ?: (Installer.jobs[app.id] as? Job.Held)?.cert
             Row(Modifier.padding(top = 10.dp).offset(x = (-4).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1071,6 +1104,10 @@ private fun AppPage(app: App, openApp: (String) -> Unit, handoff: FocusHandoff) 
                 val ignoring = acceptable != null && !Installer.busy(app.id)
                 val back = goBackTo(Prefs.prevOf(app.pkg), installed?.versionName)
                 if (back != null) Pill(str(R.string.back_action, back), { older = Release(back, app.releases.firstOrNull { it.tag == back }?.date.orEmpty()) })
+                if (installed != null && Ratings.eligible(app)) Pill(
+                    str(when (Ratings.voted(app)) { true -> R.string.works_said_yes; false -> R.string.works_said_no; null -> R.string.works_pill }),
+                    { Ratings.ask = app },
+                )
                 if (ignoring || Prefs.acceptedKeys[app.pkg] != null) Pill(
                     str(if (ignoring) R.string.key_ignore else R.string.key_check_on),
                     { if (ignoring) { Prefs.acceptKey(app.pkg, acceptable!!); Installer.jobs.remove(app.id) } else Prefs.forgetKey(app.pkg); Device.tick++ },
@@ -1989,6 +2026,8 @@ private fun SettingsScreen(openApp: (String) -> Unit, handoff: FocusHandoff) {
             str(R.string.phone_help)) { showPhone = true },
         Setting(str(R.string.set_github), str(if (Prefs.githubToken.isNotEmpty()) R.string.github_on else R.string.github_off),
             str(R.string.set_github_help)) { if (Prefs.githubToken.isNotEmpty()) Prefs.saveGithubToken("") else showPhone = true },
+        Setting(str(R.string.set_works), str(if (Ratings.on) R.string.on else R.string.off),
+            str(R.string.set_works_help)) { Ratings.toggle() },
         Setting(str(R.string.set_backup), plural(R.plurals.apps, backup.size, backup.size),
             str(R.string.backup_help)) { showBackup = true },
         Setting(str(R.string.set_pack), str(R.string.pack_value),

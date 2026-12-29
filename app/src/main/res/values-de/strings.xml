@@ -400,4 +400,26 @@
     <string name="risk_overlay">Über anderen Apps zeichnen, auch über dem, was du gerade schaust</string>
     <string name="risk_install_apps">Andere Apps installieren</string>
     <string name="risk_install">Installieren</string>
+    <string name="works_ask_title">Funktioniert %1$s auf diesem Fernseher?</string>
+    <string name="works_ask_body">Deine Antwort zählt auf der Seite der App mit. Open Shelf sendet sie mit Marke, Modell und Android-Version dieses Fernsehers. Du kannst das in den Einstellungen abschalten.</string>
+    <string name="works_yes_action">Funktioniert</string>
+    <string name="works_no_action">Funktioniert nicht</string>
+    <string name="works_later">Später</string>
+    <string name="works_pill">Funktioniert es hier?</string>
+    <string name="works_said_yes">Deine Antwort: funktioniert</string>
+    <string name="works_said_no">Deine Antwort: funktioniert nicht</string>
+    <string name="set_works">Fragen, ob Apps funktionieren</string>
+    <string name="set_works_help">Wenn du eine App aus Open Shelf öffnest und zurückkommst, fragt Open Shelf einmal, ob sie funktioniert hat. Die Antwort geht mit Marke, Modell und Android-Version dieses Fernsehers und einer zufälligen ID an den Bewertungsserver von Open Shelf. Die Summen stehen auf den App-Seiten.</string>
+    <plurals name="works_on">
+        <item quantity="one">Funktioniert auf %1$d Fernseher.</item>
+        <item quantity="other">Funktioniert auf %1$d Fernsehern.</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="one">Funktioniert auf einem Fernseher von %2$s.</item>
+        <item quantity="other">Funktioniert auf %1$d Fernsehern, darunter %2$s.</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="one">Funktioniert auf %1$d Fernseher nicht.</item>
+        <item quantity="other">Funktioniert auf %1$d Fernsehern nicht.</item>
+    </plurals>
 </resources>

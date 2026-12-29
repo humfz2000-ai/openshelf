@@ -14,6 +14,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Tls.init(this)
         Prefs.init(this)
+        Ratings.init(this)
         GitHub.init(this)
         ManualLinks.init(this)
         Fresh.init(this)
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Installer.onScreen = true
         Installer.recheck(this)
+        Ratings.resumed()
         Device.tick++
     }
 

@@ -416,4 +416,32 @@
     <string name="risk_overlay">Отображаться поверх других приложений, в том числе того, что вы смотрите</string>
     <string name="risk_install_apps">Устанавливать другие приложения</string>
     <string name="risk_install">Установить</string>
+    <string name="works_ask_title">%1$s работает на этом телевизоре?</string>
+    <string name="works_ask_body">Ваш ответ добавится к счёту на странице приложения. Open Shelf отправит его вместе с маркой, моделью и версией Android этого телевизора. Это можно выключить в настройках.</string>
+    <string name="works_yes_action">Работает</string>
+    <string name="works_no_action">Не работает</string>
+    <string name="works_later">Не сейчас</string>
+    <string name="works_pill">Работает здесь?</string>
+    <string name="works_said_yes">Ваш ответ: работает</string>
+    <string name="works_said_no">Ваш ответ: не работает</string>
+    <string name="set_works">Спрашивать, работают ли приложения</string>
+    <string name="set_works_help">Когда вы открываете приложение из Open Shelf и возвращаетесь, Open Shelf один раз спрашивает, работает ли оно. Ответ уходит на сервер оценок Open Shelf вместе с маркой, моделью и версией Android этого телевизора и случайным ID. Итоги видны на страницах приложений.</string>
+    <plurals name="works_on">
+        <item quantity="one">Работает на %1$d телевизоре.</item>
+        <item quantity="few">Работает на %1$d телевизорах.</item>
+        <item quantity="many">Работает на %1$d телевизорах.</item>
+        <item quantity="other">Работает на %1$d телевизора.</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="one">Работает на %1$d телевизоре, в том числе %2$s.</item>
+        <item quantity="few">Работает на %1$d телевизорах, в том числе %2$s.</item>
+        <item quantity="many">Работает на %1$d телевизорах, в том числе %2$s.</item>
+        <item quantity="other">Работает на %1$d телевизора, в том числе %2$s.</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="one">Не работает на %1$d телевизоре.</item>
+        <item quantity="few">Не работает на %1$d телевизорах.</item>
+        <item quantity="many">Не работает на %1$d телевизорах.</item>
+        <item quantity="other">Не работает на %1$d телевизора.</item>
+    </plurals>
 </resources>

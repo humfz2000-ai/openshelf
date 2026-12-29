@@ -400,4 +400,26 @@
     <string name="risk_overlay">İzlediğiniz içerik dahil diğer uygulamaların üzerine çizim yapma</string>
     <string name="risk_install_apps">Başka uygulamalar yükleme</string>
     <string name="risk_install">Yükle</string>
+    <string name="works_ask_title">%1$s bu televizyonda çalışıyor mu?</string>
+    <string name="works_ask_body">Cevabın uygulamanın sayfasındaki sayıma eklenir. Open Shelf bunu bu televizyonun markası, modeli ve Android sürümüyle birlikte gönderir. Ayarlar’dan kapatabilirsin.</string>
+    <string name="works_yes_action">Çalışıyor</string>
+    <string name="works_no_action">Çalışmıyor</string>
+    <string name="works_later">Şimdi değil</string>
+    <string name="works_pill">Burada çalışıyor mu?</string>
+    <string name="works_said_yes">Cevabın: çalışıyor</string>
+    <string name="works_said_no">Cevabın: çalışmıyor</string>
+    <string name="set_works">Uygulamalar çalışıyor mu diye sor</string>
+    <string name="set_works_help">Open Shelf’ten bir uygulama açıp geri döndüğünde Open Shelf bir kez çalışıp çalışmadığını sorar. Cevap, bu televizyonun markası, modeli, Android sürümü ve rastgele bir kimlikle Open Shelf’in puan sunucusuna gider. Toplamlar uygulama sayfalarında görünür.</string>
+    <plurals name="works_on">
+        <item quantity="one">%1$d televizyonda çalışıyor.</item>
+        <item quantity="other">%1$d televizyonda çalışıyor.</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="one">Bir %2$s televizyonda çalışıyor.</item>
+        <item quantity="other">%2$s dahil %1$d televizyonda çalışıyor.</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="one">%1$d televizyonda çalışmıyor.</item>
+        <item quantity="other">%1$d televizyonda çalışmıyor.</item>
+    </plurals>
 </resources>

@@ -391,4 +391,23 @@
     <string name="risk_overlay">显示在其他应用之上，包括你正在观看的内容</string>
     <string name="risk_install_apps">安装其他应用</string>
     <string name="risk_install">安装</string>
+    <string name="works_ask_title">%1$s 在这台电视上能用吗?</string>
+    <string name="works_ask_body">你的回答会计入应用页面上的统计。Open Shelf 会连同这台电视的品牌、型号和 Android 版本一起发送。可以在设置中关闭。</string>
+    <string name="works_yes_action">能用</string>
+    <string name="works_no_action">不能用</string>
+    <string name="works_later">以后再说</string>
+    <string name="works_pill">这台电视能用吗?</string>
+    <string name="works_said_yes">你的回答:能用</string>
+    <string name="works_said_no">你的回答:不能用</string>
+    <string name="set_works">询问应用能否使用</string>
+    <string name="set_works_help">从 Open Shelf 打开应用并返回后,Open Shelf 会询问一次是否能用。回答会连同这台电视的品牌、型号、Android 版本和一个随机 ID 发送到 Open Shelf 的评分服务器。统计显示在应用页面上。</string>
+    <plurals name="works_on">
+        <item quantity="other">在 %1$d 台电视上能用。</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="other">在 %1$d 台电视上能用,包括 %2$s。</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="other">在 %1$d 台电视上不能用。</item>
+    </plurals>
 </resources>

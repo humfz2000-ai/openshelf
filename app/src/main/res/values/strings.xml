@@ -403,4 +403,26 @@
     <string name="risk_overlay">Draw over other apps, including what you’re watching</string>
     <string name="risk_install_apps">Install other apps</string>
     <string name="risk_install">Install</string>
+    <string name="works_ask_title">Does %1$s work on this TV?</string>
+    <string name="works_ask_body">Your answer adds to the count on the app’s page. Open Shelf sends it with this TV’s brand, model and Android version. You can turn this off in Settings.</string>
+    <string name="works_yes_action">It works</string>
+    <string name="works_no_action">It doesn’t work</string>
+    <string name="works_later">Not now</string>
+    <string name="works_pill">Works on this TV?</string>
+    <string name="works_said_yes">You said it works</string>
+    <string name="works_said_no">You said it doesn’t work</string>
+    <string name="set_works">Ask if apps work</string>
+    <string name="set_works_help">When you open an app from Open Shelf and come back, Open Shelf asks once if it worked. The answer goes to Open Shelf’s ratings server with this TV’s brand, model and Android version, and a random ID for this TV. Totals show on app pages.</string>
+    <plurals name="works_on">
+        <item quantity="one">Works on %1$d TV.</item>
+        <item quantity="other">Works on %1$d TVs.</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="one">Works on a %2$s TV.</item>
+        <item quantity="other">Works on %1$d TVs, including %2$s.</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="one">Doesn’t work on %1$d TV.</item>
+        <item quantity="other">Doesn’t work on %1$d TVs.</item>
+    </plurals>
 </resources>

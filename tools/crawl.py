@@ -694,6 +694,31 @@ def downloads(nodes):
     return sum(a.get("downloadCount") or 0 for r in nodes
                for a in ((r.get("releaseAssets") or {}).get("nodes") or []) if a and a["name"].lower().endswith(".apk"))
 
+def ratings_totals(base, tries=3):
+    url = base.rstrip("/") + "/api/totals"
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                apps = json.loads(r.read()).get("apps")
+            if isinstance(apps, dict):
+                return apps
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError, ValueError) as e:
+            log(f"ratings: {e}")
+        time.sleep(5 * (i + 1))
+    return None
+
+
+def works_of(t):
+    if not isinstance(t, dict):
+        return None
+    yes, no = t.get("yes"), t.get("no")
+    if not isinstance(yes, int) or not isinstance(no, int) or yes < 0 or no < 0 or yes + no == 0:
+        return None
+    brands = [b for b in t.get("brands") or [] if isinstance(b, str) and re.fullmatch(r"[a-z0-9 ]{1,30}", b)][:3]
+    return {"yes": yes, "no": no, "brands": brands}
+
+
 def build(work: Path, out_path: Path):
     meta = json.loads((work / "enrich.json").read_text())
     inspected = json.loads((work / "inspect.json").read_text())
@@ -813,7 +838,15 @@ def build(work: Path, out_path: Path):
     for fs in by_parent.values():
         apps.extend(sorted(fs, key=lambda x: (x["stars"], x["date"]), reverse=True)[:2])
     taken = set(codes_before.values())
+    base = OVERRIDES.get("ratings")
+    totals = ratings_totals(base) if base else None
+    if base and totals is None:
+        log("ratings: totals unavailable, keeping last week's")
+        totals = {x["repo"].lower(): x["works"] for x in before if x.get("works")}
     for x in apps:
+        w = works_of((totals or {}).get(x["repo"].lower()))
+        if w:
+            x["works"] = w
         added = seen_before.get(x["repo"]) if x["repo"] in seen_before else TODAY.strftime("%Y-%m-%d")
         if added:
             x["added"] = added
@@ -825,6 +858,8 @@ def build(work: Path, out_path: Path):
     out = {"generated": TODAY.strftime("%Y-%m-%d"), "apps": apps, "packs": [p for p in packs if p["repos"]]}
     if since:
         out["trendSince"] = since
+    if base:
+        out["ratings"] = base
     if OVERRIDES.get("mirrors"):
         out["mirrors"] = OVERRIDES["mirrors"]
     out_path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

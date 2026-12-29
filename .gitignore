@@ -12,3 +12,5 @@ keystore.properties
 tools/cache/
 __pycache__/
 /dist
+.wrangler/
+.dev.vars

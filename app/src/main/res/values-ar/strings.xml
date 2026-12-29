@@ -432,4 +432,38 @@
     <string name="risk_overlay">الرسم فوق التطبيقات الأخرى، بما في ذلك ما تشاهده</string>
     <string name="risk_install_apps">تثبيت تطبيقات أخرى</string>
     <string name="risk_install">تثبيت</string>
+    <string name="works_ask_title">هل يعمل %1$s على هذا التلفاز؟</string>
+    <string name="works_ask_body">تُضاف إجابتك إلى العدد في صفحة التطبيق. يرسلها Open Shelf مع علامة هذا التلفاز وطرازه وإصدار Android. يمكنك إيقاف ذلك من الإعدادات.</string>
+    <string name="works_yes_action">يعمل</string>
+    <string name="works_no_action">لا يعمل</string>
+    <string name="works_later">ليس الآن</string>
+    <string name="works_pill">هل يعمل هنا؟</string>
+    <string name="works_said_yes">إجابتك: يعمل</string>
+    <string name="works_said_no">إجابتك: لا يعمل</string>
+    <string name="set_works">السؤال عن عمل التطبيقات</string>
+    <string name="set_works_help">عندما تفتح تطبيقًا من Open Shelf ثم تعود، يسألك Open Shelf مرة واحدة هل عمل. تُرسل الإجابة إلى خادم تقييمات Open Shelf مع علامة هذا التلفاز وطرازه وإصدار Android ومعرّف عشوائي. تظهر المجاميع في صفحات التطبيقات.</string>
+    <plurals name="works_on">
+        <item quantity="zero">يعمل على %1$d تلفاز.</item>
+        <item quantity="one">يعمل على تلفاز واحد.</item>
+        <item quantity="two">يعمل على تلفازين.</item>
+        <item quantity="few">يعمل على %1$d أجهزة تلفاز.</item>
+        <item quantity="many">يعمل على %1$d جهاز تلفاز.</item>
+        <item quantity="other">يعمل على %1$d جهاز تلفاز.</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="zero">يعمل على %1$d تلفاز، منها %2$s.</item>
+        <item quantity="one">يعمل على تلفاز %2$s.</item>
+        <item quantity="two">يعمل على تلفازين، منها %2$s.</item>
+        <item quantity="few">يعمل على %1$d أجهزة تلفاز، منها %2$s.</item>
+        <item quantity="many">يعمل على %1$d جهاز تلفاز، منها %2$s.</item>
+        <item quantity="other">يعمل على %1$d جهاز تلفاز، منها %2$s.</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="zero">لا يعمل على %1$d تلفاز.</item>
+        <item quantity="one">لا يعمل على تلفاز واحد.</item>
+        <item quantity="two">لا يعمل على تلفازين.</item>
+        <item quantity="few">لا يعمل على %1$d أجهزة تلفاز.</item>
+        <item quantity="many">لا يعمل على %1$d جهاز تلفاز.</item>
+        <item quantity="other">لا يعمل على %1$d جهاز تلفاز.</item>
+    </plurals>
 </resources>

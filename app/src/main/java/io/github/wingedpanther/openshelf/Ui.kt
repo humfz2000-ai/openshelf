@@ -347,7 +347,7 @@ fun InstallButton(app: App, modifier: Modifier = Modifier, solid: Boolean = true
     val onClick: () -> Unit = when {
         cancel != null -> ({ Installer.cancel(app.id) })
         ring != null -> ({})
-        installed != null && !installed.behind(app) -> ({ launch(ctx, app.pkg) })
+        installed != null && !installed.behind(app) -> ({ launch(ctx, app.pkg); Ratings.opened(app) })
         else -> ({ Installer.start(ctx, app) })
     }
     Pill(text, onClick, modifier, solid, icon, requester, leading = ring?.let { r -> { Ring(r, fg, track) } }, focusedText = cancel)

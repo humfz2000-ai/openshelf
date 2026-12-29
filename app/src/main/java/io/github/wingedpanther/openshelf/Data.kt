@@ -76,6 +76,7 @@ data class App(
     val perms: List<String> = emptyList(),
     val trend: Int = 0,
     val code: Int? = null,
+    val works: Works? = null,
 ) {
     val runsHere: Boolean get() = unsupported(this) == null
 }
@@ -97,6 +98,8 @@ object Catalog {
         private set
     var mirrors: List<String> = emptyList()
         private set
+    var ratings: String? = null
+        private set
 
     suspend fun load(ctx: Context) {
         if (apps.isNotEmpty()) return
@@ -114,6 +117,7 @@ object Catalog {
         generated = root.getString("generated")
         trendSince = root.optString("trendSince").ifEmpty { null }
         mirrors = root.optJSONArray("mirrors")?.let { m -> (0 until m.length()).map { m.getString(it) } }.orEmpty()
+        ratings = root.optString("ratings").takeIf { it.startsWith("https://") }
         packs = root.optJSONArray("packs")?.objects()?.map { p ->
             Pack(p.getString("id"), p.getString("title"), p.getJSONArray("repos").let { r -> (0 until r.length()).map { r.getString(it) } }, p.optString("by").ifBlank { null })
         }.orEmpty()
@@ -153,6 +157,9 @@ object Catalog {
             pushed = o.str("pushed"), downloads = o.optInt("downloads"),
             perms = o.optJSONArray("perms")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
             trend = o.optInt("trend"), code = if (o.has("code")) o.getInt("code") else null,
+            works = o.optJSONObject("works")?.let { w ->
+                Works(w.optInt("yes"), w.optInt("no"), w.optJSONArray("brands")?.let { b -> (0 until b.length()).map { b.getString(it) } }.orEmpty())
+            }?.takeIf { it.yes + it.no > 0 },
         )
     }
 

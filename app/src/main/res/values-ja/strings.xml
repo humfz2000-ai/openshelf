@@ -391,4 +391,23 @@
     <string name="risk_overlay">視聴中の画面を含め、他のアプリの上に表示する</string>
     <string name="risk_install_apps">他のアプリをインストールする</string>
     <string name="risk_install">インストール</string>
+    <string name="works_ask_title">%1$s はこのテレビで動きましたか?</string>
+    <string name="works_ask_body">回答はアプリのページの集計に加わります。Open Shelf はこのテレビのメーカー、モデル、Android バージョンと一緒に送信します。設定でオフにできます。</string>
+    <string name="works_yes_action">動いた</string>
+    <string name="works_no_action">動かない</string>
+    <string name="works_later">あとで</string>
+    <string name="works_pill">このテレビで動く?</string>
+    <string name="works_said_yes">回答: 動いた</string>
+    <string name="works_said_no">回答: 動かない</string>
+    <string name="set_works">アプリの動作を尋ねる</string>
+    <string name="set_works_help">Open Shelf からアプリを開いて戻ると、動いたかどうかを一度だけ尋ねます。回答はこのテレビのメーカー、モデル、Android バージョン、ランダムな ID と一緒に Open Shelf の評価サーバーに送られます。集計はアプリのページに表示されます。</string>
+    <plurals name="works_on">
+        <item quantity="other">%1$d 台のテレビで動作。</item>
+    </plurals>
+    <plurals name="works_on_with">
+        <item quantity="other">%2$s など %1$d 台のテレビで動作。</item>
+    </plurals>
+    <plurals name="works_not">
+        <item quantity="other">%1$d 台のテレビで動作せず。</item>
+    </plurals>
 </resources>
